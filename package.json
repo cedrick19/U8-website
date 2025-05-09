@@ -7,10 +7,10 @@
   "repository": "",
   "license": "UNLICENSED",
   "scripts": {
-    "start": "npm run dev && npm run prepare",
+    "start": "node init && npm run dev && npm run prepare",
     "prod": "npm run build && npx serve www --single",
-    "dev": "cross-env NODE_ENV=development vite",
-    "build": "cross-env NODE_ENV=production vite build && rimraf www/sampleSw.js && npx workbox generateSW workbox-config.cjs",
+    "dev": "node init && cross-env NODE_ENV=development vite",
+    "build": "node init && cross-env NODE_ENV=production vite build && rimraf www/sampleSw.js && npx workbox generateSW workbox-config.cjs",
     "lint": "eslint .",
     "lint:fix": "eslint \"src/**/*.{ts,tsx}\" --fix",
     "prepare": "husky"
